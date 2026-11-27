@@ -1,0 +1,776 @@
+\documentclass[a4paper,10pt]{article}
+
+% ==================================================
+% PACKAGES
+% ==================================================
+\usepackage[margin=0.48in,top=0.40in,bottom=0.45in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\usetikzlibrary{arrows.meta,positioning}
+
+% ==================================================
+% COLOURS — SHUTTLELINK STYLE
+% ==================================================
+\definecolor{olive}{HTML}{82751D}
+\definecolor{darkolive}{HTML}{625914}
+\definecolor{paleolive}{HTML}{F3F1E5}
+\definecolor{lightblue}{HTML}{E6EFF9}
+\definecolor{navy}{HTML}{263D60}
+\definecolor{grey}{HTML}{666666}
+\definecolor{lightgrey}{HTML}{F1F1F1}
+\definecolor{sdg4}{HTML}{C5192D}
+\definecolor{sdg9}{HTML}{FD6925}
+\definecolor{green}{HTML}{638A49}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=olive,
+    urlcolor=olive
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+
+\setlist[itemize]{
+    leftmargin=15pt,
+    itemsep=2pt,
+    topsep=2pt,
+    parsep=0pt
+}
+
+\titleformat{\section}
+{\large\bfseries\color{olive}}
+{}{0em}{}
+
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+
+% ==================================================
+% COMMON COMMANDS
+% ==================================================
+
+\newcommand{\topbar}[2]{%
+\noindent
+\colorbox{olive}{%
+\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+\color{white}\bfseries\small
+#1\hfill #2
+}}}
+
+\newcommand{\smallheading}[1]{%
+\vspace{2pt}
+{\color{olive}\bfseries\large #1}\par
+\vspace{2pt}
+{\color{olive}\hrule height 0.65pt}
+\vspace{3pt}
+}
+
+\newcommand{\checkitem}[1]{%
+{\color{olive}\bfseries\large$\checkmark$}
+\hspace{4pt}#1\par
+}
+
+\newcommand{\footer}[1]{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=south west,xshift=0.48in,yshift=0.16in]
+at (current page.south west)
+{\color{grey}\footnotesize EPD Product Catalogue 2026};
+
+\node[anchor=south east,xshift=-0.48in,yshift=0.16in]
+at (current page.south east)
+{\color{grey}\footnotesize #1};
+
+\draw[grey!65,line width=0.4pt]
+([xshift=0.48in,yshift=0.38in]current page.south west) --
+([xshift=-0.48in,yshift=0.38in]current page.south east);
+\end{tikzpicture}
+}
+
+\newcommand{\metric}[3]{%
+\begin{minipage}{0.235\textwidth}
+\centering
+{\color{olive}\fontsize{19}{21}\selectfont\bfseries #1}\\[-1pt]
+{\small\bfseries #2}\\
+{\scriptsize\color{grey}#3}
+\end{minipage}
+}
+
+\newcommand{\sdgitem}[4]{%
+\begin{minipage}{0.075\textwidth}
+\colorbox{#1}{%
+\parbox[c][0.43in][c]{0.43in}{%
+\centering\color{white}\bfseries\Large #2}}
+\end{minipage}
+\begin{minipage}{0.89\textwidth}
+{\bfseries\color{#1}#3}
+{\scriptsize\color{grey}(#4)}\\[-2pt]
+{\small #4}
+\end{minipage}
+\vspace{3pt}
+}
+
+% ==================================================
+% DOCUMENT
+% ==================================================
+
+\begin{document}
+\pagestyle{empty}
+
+% ==================================================
+% PAGE 1 — PRODUCT OVERVIEW
+% ==================================================
+
+\topbar{EDUCATION \& TOOLS / AERIAL IMAGING}
+{P13 | Group 13}
+
+\vspace{8pt}
+
+{\fontsize{27}{30}\selectfont
+\bfseries\color{olive} DIY RC Aerial Mapping Glider}
+
+\vspace{2pt}
+
+{\color{grey}\large
+G13-100
+\quad|\quad
+Manually controlled aerial image acquisition platform}
+
+\vspace{7pt}
+
+% -------- PRODUCT ILLUSTRATION --------
+
+\begin{tcolorbox}[
+colback=lightblue,
+colframe=lightblue,
+boxrule=0pt,
+arc=1pt,
+left=0pt,
+right=0pt,
+top=0pt,
+bottom=0pt
+]
+\centering
+
+\IfFileExists{glider_diagram.png}{
+\includegraphics[
+width=\linewidth,
+height=2.75in,
+keepaspectratio
+]{glider_diagram.png}
+}{
+\vspace{1.0in}
+{\Large\bfseries Upload glider\_diagram.png}
+\vspace{1.0in}
+}
+
+\end{tcolorbox}
+
+\vspace{4pt}
+
+% -------- FOUR HEADLINE FIGURES --------
+
+\colorbox{paleolive}{%
+\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+\vspace{5pt}
+\metric{4}{SG90 servos}{Ailerons, elevator, rudder}
+\metric{11.1 V}{3S LiPo battery}{Nominal voltage}
+\metric{1000 KV}{A2212 motor}{Brushless propulsion}
+\metric{2}{ESP32 boards}{Sensing and imaging}
+\vspace{5pt}
+}}
+
+\vspace{5pt}
+
+% -------- OVERVIEW --------
+
+\smallheading{Overview}
+
+A manually radio-controlled, fixed-wing foam-board glider developed
+for educational aerial image acquisition and motion-sensor data
+observation. The aircraft uses a FlySky FS-CT6B transmitter and
+FS-R6B receiver for manual flight control. Four SG90 servo motors
+operate the left and right ailerons, elevator and rudder. An A2212
+1000KV brushless motor, 30A ESC and 8050 propeller provide propulsion.
+
+A separate ESP32 DevKit V1 connected to an MPU6050 acquires motion
+data, while an independent AI-Thinker ESP32-CAM with an OV2640
+camera captures aerial photographs. Captured images can be
+transferred to a computer for storage and manual stitching.
+
+\vspace{3pt}
+
+% -------- FEATURES AND APPLICATIONS --------
+
+\begin{minipage}[t]{0.55\textwidth}
+
+\smallheading{Key features}
+
+\checkitem{Manual RC flight control}
+\checkitem{Four-servo flight-surface actuation}
+\checkitem{A2212 brushless motor propulsion}
+\checkitem{MPU6050 motion-data acquisition}
+\checkitem{ESP32-CAM aerial image capture}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.41\textwidth}
+
+\smallheading{Applications}
+
+\checkitem{Educational RC aircraft projects}
+\checkitem{Aerial image acquisition}
+\checkitem{Embedded-system learning}
+\checkitem{Motion-sensor observation}
+
+\end{minipage}
+
+\vspace{4pt}
+
+% -------- SDG CONTRIBUTION --------
+
+\smallheading{Contribution to the UN Sustainable Development Goals}
+
+\sdgitem{sdg4}{4}{Quality Education}{Target 4.4}
+The project develops practical skills in electronics, embedded systems,
+mechanical construction and radio-control technology.
+
+\sdgitem{sdg9}{9}{Industry, Innovation and Infrastructure}{Target 9.5}
+The prototype demonstrates student-led integration of embedded
+electronics, sensing, propulsion and aerial imaging technologies.
+
+\footer{P13 DIY RC Aerial Mapping Glider \quad 1}
+
+\newpage
+
+% ==================================================
+% PAGE 2 — TECHNICAL SPECIFICATIONS
+% ==================================================
+
+\topbar{DIY RC AERIAL MAPPING GLIDER}
+{P13 | Group 13}
+\begingroup
+\fontsize{8.5}{9.5}\selectfont
+
+\vspace{6pt}
+
+{\Large\bfseries\color{olive} Technical specifications}
+
+\vspace{4pt}
+
+% -------- ELECTRICAL --------
+
+% ==================================================
+% TECHNICAL SPECIFICATIONS — SHUTTLELINK TABLE STYLE
+% ==================================================
+
+\newcommand{\specsection}[1]{%
+\vspace{2pt}
+\noindent
+\colorbox{lightgrey}{%
+\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+\textbf{\color{olive}#1}
+}}
+\par
+}
+
+\newcommand{\specrow}[2]{%
+#1 & #2\\
+\hline
+}
+
+\smallheading{Technical specifications}
+
+\small
+
+% ELECTRICAL
+\specsection{Electrical}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.24\textwidth}X@{}}
+\hline
+\specrow{Main battery}{Bonka 3S LiPo battery}
+\specrow{Nominal voltage}{11.1 V}
+\specrow{Battery capacity}{2200 mAh}
+\specrow{Discharge rating}{35C}
+\specrow{ESC}{30A with built-in BEC}
+\specrow{Motor}{A2212, 1000KV}
+\specrow{Propeller}{8050}
+\end{tabularx}
+
+% FUNCTION AND PERFORMANCE
+\specsection{Function \& performance}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.24\textwidth}X@{}}
+\hline
+\specrow{Aircraft type}{Fixed-wing, manual RC control}
+\specrow{Transmitter}{FlySky FS-CT6B}
+\specrow{Receiver}{FlySky FS-R6B}
+\specrow{Control servos}{4 x SG90 servo motors}
+\specrow{Motion sensor}{MPU6050 accelerometer and gyroscope}
+\specrow{Main development board}{ESP32 DevKit V1}
+\specrow{Camera board}{AI-Thinker ESP32-CAM}
+\specrow{Camera sensor}{OV2640}
+\specrow{Image communication}{Wi-Fi}
+\specrow{Image processing}{Manual computer-based stitching}
+\end{tabularx}
+
+% MECHANICAL AND ENVIRONMENT
+\specsection{Mechanical \& environment}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.24\textwidth}X@{}}
+\hline
+\specrow{Airframe}{Foam board}
+\specrow{Configuration}{Fixed-wing}
+\specrow{Flight operation}{Manual RC control}
+\specrow{Dimensions}{Not verified}
+\specrow{Mass}{Not verified}
+\specrow{Centre of gravity}{Not verified}
+\end{tabularx}
+\vspace{5pt}
+
+% ==================================================
+% SYSTEM BLOCK DIAGRAM — FULL WIDTH
+% ==================================================
+
+\smallheading{System block diagram}
+
+\begin{center}
+\begin{tikzpicture}[
+box/.style={
+    draw=navy,
+    fill=lightblue,
+    rounded corners=2pt,
+    text width=2.65cm,
+    minimum height=0.68cm,
+    align=center,
+    inner sep=4pt,
+    font=\scriptsize
+},
+greenbox/.style={
+    draw=green,
+    fill=green!10,
+    rounded corners=2pt,
+    text width=2.65cm,
+    minimum height=0.68cm,
+    align=center,
+    inner sep=4pt,
+    font=\scriptsize
+},
+arrow/.style={
+    -{Stealth[length=2mm]},
+    thick,
+    draw=navy
+},
+powerarrow/.style={
+    -{Stealth[length=2mm]},
+    thick,
+    draw=olive
+}
+]
+
+% ROW 1 — RC CONTROL
+\node[box] (tx) at (0,3.0)
+{FlySky FS-CT6B\\RC Transmitter};
+
+\node[box] (rx) at (4.0,3.0)
+{FlySky FS-R6B\\RC Receiver};
+
+\node[box] (control) at (8.0,3.0)
+{RC Control and\\Actuation Path};
+
+\draw[arrow] (tx.east) -- (rx.west);
+\draw[arrow] (rx.east) -- (control.west);
+
+% ROW 2 — ACTUATION AND PROPULSION
+\node[box] (servo) at (4.0,1.45)
+{Four SG90 Servo Motors\\Ailerons, Elevator and Rudder};
+
+\node[box] (esc) at (9.0,1.45)
+{30A ESC\\A2212 Motor and 8050 Propeller};
+
+\draw[arrow] (control.south) -- ++(0,-0.45)
+-| (servo.north);
+
+\draw[arrow] (control.south) -- ++(0,-0.45)
+-| (esc.north);
+
+% BATTERY POWER
+\node[box] (battery) at (13.0,1.45)
+{Bonka 3S LiPo Battery\\11.1 V, 2200 mAh};
+
+\draw[powerarrow] (battery.west) -- (esc.east);
+
+% ROW 3 — SENSING AND IMAGING
+\node[greenbox] (imu) at (0,-0.35)
+{MPU6050\\Motion Sensor};
+
+\node[greenbox] (dev) at (4.0,-0.35)
+{ESP32 DevKit V1\\Sensor Data Acquisition};
+
+\node[greenbox] (cam) at (9.0,-0.35)
+{ESP32-CAM\\OV2640 Image Capture};
+
+\node[box] (pc) at (13.0,-0.35)
+{Laptop / PC\\Image Storage and Manual Stitching};
+
+\draw[arrow] (imu.east) -- node[above,font=\tiny]{I2C} (dev.west);
+
+\draw[arrow] (cam.east) -- node[above,font=\tiny]{Wi-Fi} (pc.west);
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{1pt}
+
+{\scriptsize
+\textcolor{navy}{\rule{7pt}{7pt}}
+Blue = hardware / control path
+\hspace{12pt}
+\textcolor{green}{\rule{7pt}{7pt}}
+Green = embedded subsystems
+}
+\vspace{1pt}
+
+{\scriptsize
+\textcolor{navy}{\rule{7pt}{7pt}}
+Blue = hardware / control path
+\hspace{10pt}
+\textcolor{green}{\rule{7pt}{7pt}}
+Green = embedded subsystems
+}
+
+\vspace{4pt}
+
+% ==================================================
+% ORDERING INFORMATION AND INTERFACES & SCOPE
+% ==================================================
+
+\begin{minipage}[t]{0.52\textwidth}
+
+\smallheading{Ordering information}
+
+\small
+\begin{tabularx}{\linewidth}{
+@{}
+>{\bfseries}p{0.31\linewidth}
+X
+@{}
+}
+G13-AIRFRAME & Foam-board fixed-wing structure\\
+G13-RC & RC transmitter and receiver set\\
+G13-POWER & Motor, ESC, propeller and battery\\
+G13-SENSE & ESP32 DevKit and MPU6050\\
+G13-CAMERA & ESP32-CAM image-capture module\\
+\end{tabularx}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.44\textwidth}
+
+\smallheading{Interfaces \& scope}
+
+\small
+\begin{tabularx}{\linewidth}{
+@{}
+>{\bfseries}p{0.35\linewidth}
+X
+@{}
+}
+Radio link & RC transmitter to receiver\\
+Sensor interface & MPU6050 to ESP32 DevKit\\
+Image link & ESP32-CAM Wi-Fi to computer\\
+Power source & 3S LiPo battery\\
+Image workflow & Capture, transfer, manual stitching\\
+\end{tabularx}
+
+\vspace{3pt}
+
+{\bfseries\color{olive} Prototype scope}
+
+\small
+Manual RC flight, motion-data acquisition and aerial image capture.
+GPS navigation, autonomous flight and automatic image stitching
+are not implemented.
+
+\end{minipage}
+
+\vspace{5pt}
+
+% ==================================================
+% TEAM AND CONTACT — SHADED AREA
+% ==================================================
+
+\begin{tcolorbox}[
+colback=lightgrey,
+colframe=lightgrey,
+boxrule=0pt,
+arc=1pt,
+left=7pt,
+right=7pt,
+top=5pt,
+bottom=5pt
+]
+
+\begin{minipage}[t]{0.47\textwidth}
+
+{\bfseries\color{olive} Development team}
+
+\small
+Amrit Kumar (2430010) -- Group Leader\\
+Soumyajit Bhowmik (2430199)\\
+Himanshu Kumar (2430274)\\
+Ronit Routray (2430277)
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+
+{\bfseries\color{olive} Contact \& documents}
+
+\small
+Group 13, Electronic Product Development (EPD) 2026\\
+KIIT, Bhubaneswar\\
+Faculty Guide: Dr. Deepak Kumar Rout\\
+RSD EPD/RSD/2026/13\\
+PDR EPD/PDR/2026/13\\
+PTR EPD/PTR/2026/13\\
+UM EPD/UM/2026/13
+
+\end{minipage}
+
+\end{tcolorbox}
+
+\vspace{2pt}
+
+{\scriptsize\color{grey}
+Prototype serial: KIIT-EPD-G13-2026-001
+\hfill
+Hardware revision: Prototype Rev 1.0
+}
+
+\vspace{2pt}
+
+{\scriptsize\color{grey}
+Power note: The ESC BEC is intended to supply regulated 5 V power
+to onboard electronics and servos. Its current capacity and combined
+load have not been verified. Confirm power suitability before operation.
+}
+
+\footer{2 \quad EPD Product Catalogue 2026 \quad DIY RC Aerial Mapping Glider}
+
+\newpage
+
+% ==================================================
+% PAGE 3 — DEVELOPMENT STORY
+% ==================================================
+
+\topbar{DIY RC AERIAL MAPPING GLIDER}
+{P13 | Development story}
+
+\vspace{9pt}
+
+{\Large\bfseries\color{olive} From concept to prototype}
+
+\vspace{5pt}
+
+% -------- PROBLEM AND PROJECT IDEA --------
+
+\smallheading{From an aerial mapping idea to a prototype}
+
+Aerial photographs provide a useful way to observe ground areas
+from above. Our Group 13 project aimed to develop a student-built,
+fixed-wing foam-board glider that could carry an onboard camera
+for aerial image acquisition.
+
+Over the Electronic Product Development project, the team combined
+a manually operated radio-control aircraft with embedded sensing
+and image-capture electronics. The design uses a separate ESP32
+DevKit V1 with an MPU6050 motion sensor and a separate ESP32-CAM
+for aerial photography.
+
+The objective was to demonstrate the integration of mechanical
+construction, radio-control technology, electric propulsion and
+embedded electronics in one educational prototype.
+
+\vspace{5pt}
+
+% -------- DESIGN DECISIONS --------
+
+\smallheading{Design decisions}
+
+\textbf{\color{olive}Airframe and flight control.}
+A foam-board fixed-wing structure was selected for the prototype.
+A FlySky FS-CT6B transmitter communicates with an FS-R6B receiver.
+Four SG90 servo motors operate the left and right ailerons, elevator
+and rudder, allowing the operator to control the aircraft manually.
+
+\vspace{4pt}
+
+\textbf{\color{olive}Propulsion system.}
+An A2212 1000KV brushless motor, 30A ESC and 8050 propeller form
+the propulsion system. The Bonka 3S LiPo battery, rated at 11.1 V,
+2200 mAh and 35C, is the main power source.
+
+\vspace{4pt}
+
+\textbf{\color{olive}Motion-sensing subsystem.}
+A separate ESP32 DevKit V1 is connected to the MPU6050
+accelerometer and gyroscope. It is used for motion-data acquisition.
+The sensor is not an automatic flight-stabilisation system.
+
+\vspace{4pt}
+
+\textbf{\color{olive}Aerial image-capture subsystem.}
+An independent AI-Thinker ESP32-CAM with an OV2640 camera
+captures aerial photographs. Image data can be transferred over
+Wi-Fi to a ground-based computer for storage and manual stitching.
+
+\vspace{6pt}
+
+% -------- SYSTEM WORKFLOW --------
+
+\begin{center}
+\begin{tikzpicture}[
+cataloguebox/.style={
+draw=olive,
+fill=paleolive,
+rounded corners=2pt,
+minimum width=2.15cm,
+minimum height=0.70cm,
+align=center,
+font=\small\bfseries
+},
+cataloguearrow/.style={
+-{Stealth[length=2mm]},
+thick,
+draw=olive
+}
+]
+
+\node[cataloguebox] (a) at (0,0)
+{RC command\\from operator};
+
+\node[cataloguebox] (b) at (3.0,0)
+{Receiver and\\flight control};
+
+\node[cataloguebox] (c) at (6.0,0)
+{Glider flight and\\image capture};
+
+\node[cataloguebox] (d) at (9.0,0)
+{Image transfer\\to computer};
+
+\draw[cataloguearrow] (a) -- (b);
+\draw[cataloguearrow] (b) -- (c);
+\draw[cataloguearrow] (c) -- (d);
+
+\node[cataloguebox] (e) at (9.0,-1.2)
+{Manual image\\stitching};
+
+\draw[cataloguearrow] (d) -- (e);
+
+\end{tikzpicture}
+\end{center}
+\vspace{4pt}
+
+% -------- DEVELOPMENT AND EVIDENCE --------
+
+\smallheading{Development and verification}
+
+The project records physical prototype photographs, flight-video
+frames, servo movement and motor/propeller operation. Additional
+simulation records cover MPU6050 detection and sensor output,
+servo control and ESC signal generation. Simulation results are
+not treated as physical verification.
+
+The Product Test Report lists 29 requirements. Its coverage summary
+records 15 requirements with at least one executed test, 8 verified
+as PASS, 7 as FAIL/PARTIAL, and 14 not tested or waived. These
+figures describe the recorded test coverage and do not establish
+complete product acceptance.
+
+\vspace{5pt}
+
+% -------- SCOPE AND FUTURE IMPROVEMENTS --------
+
+\begin{minipage}[t]{0.49\textwidth}
+
+\smallheading{Current scope}
+
+\begin{itemize}
+\item Manual radio-controlled flight.
+\item Four-servo control-surface operation.
+\item Brushless motor propulsion.
+\item MPU6050 motion-data acquisition.
+\item ESP32-CAM aerial image capture.
+\item Manual computer-based image stitching.
+\end{itemize}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
+
+\smallheading{Future improvements}
+
+\begin{itemize}
+\item GPS-based positioning and flight logging.
+\item Improved power-system validation.
+\item Better camera mounting and image quality.
+\item Automated image stitching.
+\item Further flight-performance testing.
+\end{itemize}
+
+\end{minipage}
+
+\vspace{4pt}
+
+\begin{tcolorbox}[
+colback=paleolive,
+colframe=paleolive,
+boxrule=0pt,
+arc=1pt,
+left=6pt,
+right=6pt,
+top=4pt,
+bottom=4pt
+]
+
+\small
+\textbf{\color{olive}Project scope note.}
+
+The prototype is manually RC-controlled. GPS navigation,
+autonomous flight, automatic flight stabilisation, AI image
+analysis and automatic image stitching are not implemented.
+Flight time, range, speed, mass, dimensions and centre of gravity
+are not claimed as verified measurements. The prototype is an
+educational project and is not certified for aviation or commercial use.
+
+\end{tcolorbox}
+
+\vspace{4pt}
+
+{\small
+\textbf{\color{olive}Development team:}
+Amrit Kumar, Soumyajit Bhowmik, Himanshu Kumar and Ronit Routray
+}
+
+{\small
+\textbf{\color{olive}Faculty Guide:}
+Dr. Deepak Kumar Rout
+}
+
+\footer{P13 DIY RC Aerial Mapping Glider \quad 3}
+
+\end{document}
